@@ -322,9 +322,22 @@ function netPill(id){const r=RED[id];if(!r)return"";return `<span class="pill ne
 function nicho(){return NICHOS[S.nicho]||null}
 function nichoNome(){return S.nicho==="outro"?(S.nichoTxt||"seu assunto"):(nicho()?nicho().n:"seu assunto")}
 function publico(){return S.publico.trim()||(nicho()?nicho().pub:"seu cliente ideal")}
-function publicoCurto(){const p=publico();return p.split(" ").slice(0,3).join(" ")}
-function resultado(){return (nicho()?nicho().res:"ter resultado")}
-function temas(){if(S.nicho==="outro"){const b=S.nichoTxt||"seu assunto";return [b,"primeiros passos em "+b,"erros comuns em "+b,"o custo real de "+b,"a rotina de quem vive de "+b,"dúvidas sobre "+b]}return nicho()?nicho().temas:["seu assunto"]}
+function publicoCurto(){const it=publico().split(/\s*[,;\/]\s*|\s+e\s+/).map(x=>x.trim()).filter(Boolean);return it[0]||publico()}
+function fazPerfil(){return ["loja","servico","b2b"].includes(S.perfil)}
+function sabeLimpo(){return curto(limpaSabe(S.sabe),70)}
+/* assuntos reais da pessoa (campo "O que você faz muito bem?"), em vez da lista genérica do nicho */
+function assuntos(){const sb=sabeLimpo();if(!sb)return [];if(ehVerbo(sb))return [/^fazer\s+/i.test(sb)?sb.replace(/^fazer\s+/i,""):sb];
+ const it=sb.split(/\s*[,;\/]\s*|\s+e\s+/).map(x=>x.trim()).filter(x=>x.length>2);
+ return [sb,...(it.length>1?it:[])].slice(0,4)}
+function resultado(){const sb=sabeLimpo();if(sb)return fazPerfil()?"trabalhar com "+sb:(ehVerbo(sb)?sb:"dominar "+sb);return (nicho()?nicho().res:"ter resultado")}
+function temas(){
+ const as=assuntos();
+ if(as.length){const out=[];as.forEach(x=>{out.push(x,x);
+  if(fazPerfil())out.push("o bastidor de "+x,"o preço justo de "+x,"os cuidados com "+x);
+  else out.push("a prospecção de clientes em "+x,"o primeiro cliente em "+x,"a precificação em "+x,"a rotina de quem vive de "+x)});return out}
+ if(S.nicho==="outro"){const b=S.nichoTxt||"seu assunto";return [b,"primeiros passos em "+b,"erros comuns em "+b,"o custo real de "+b,"a rotina de quem vive de "+b,"dúvidas sobre "+b]}
+ return nicho()?nicho().temas:["seu assunto"]}
+function kwBusca(){const as=assuntos();if(as.length)return as[as.length>1?1:0];return S.nicho==="outro"?(S.nichoTxt||"conteúdo"):(nicho()?nicho().kw:"conteúdo")}
 
 /* ======================== LÓGICA ======================== */
 function stack(){
@@ -638,7 +651,7 @@ function hojeOut(h){
 function V5(){
  const st=stack(),mine=[...new Set([...st.vit,...st.conf,...S.redes])];
  const idea=S.idea||gerarIdeia();
- const kw=encodeURIComponent(S.nicho==="outro"?(S.nichoTxt||"conteúdo"):(nicho()?nicho().kw:"conteúdo"));
+ const kw=encodeURIComponent(kwBusca());
  const ts=[...TRENDS].sort((a,b)=>(b.onde.some(o=>mine.includes(o))?1:0)-(a.onde.some(o=>mine.includes(o))?1:0));
  return head(5,`Ideias que surfam <em class="s">a onda.</em>`,"Escolha uma tendência e um gancho, ou deixe no aleatório. Gere quantas quiser e salve as melhores: elas vão para a sua agenda.")+`
  <div class="sec">
