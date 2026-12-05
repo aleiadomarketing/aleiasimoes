@@ -384,20 +384,30 @@ const SEM_PROVA=/^\s*(n[aã]o\s*(sei|tenho|tem|possuo|lembro)|nenhum|nenhuma|nad
 function provaOk(){const p=S.prova.trim();return p.length>=4&&!SEM_PROVA.test(p)&&!/^n[aã]o\s/i.test(p)}
 function curto(s,max){s=String(s||"").trim().replace(/\s+/g," ").replace(/[.;!]+$/,"");if(s.length<=max)return s;let c=s.split(/[,.;:]| e | ou /)[0].trim();if(c.length>max){c=c.split(" ").reduce((a,w)=>((a+" "+w).trim().length<=max?(a+" "+w).trim():a),"")}return c}
 function lower1(s){return s?s.charAt(0).toLowerCase()+s.slice(1):s}
+function listaPt(s){const it=String(s||"").split(/\s*[,;\/]\s*|\s+e\s+/).map(x=>x.trim()).filter(Boolean).slice(0,4);if(it.length<2)return it.join("");return it.slice(0,-1).join(", ")+" e "+it[it.length-1]}
+function limpa(s){return String(s||"").trim().replace(/\s+/g," ").replace(/[.;!]+$/,"")}
+function limpaSabe(s){return lower1(limpa(s).replace(/^(eu\s+)?(sei|sou\s+(muito\s+)?(bo[ma]|especialista|expert)\s+(em|no|na|com)|trabalho\s+com|fa[cç]o)\s+/i,""))}
+const NAO_VERBO=/^(lugar|olhar|familiar|mulher|colher|prazer|poder|bar|mar|lar|dever|ser|ter)$/i;
+function ehVerbo(s){const w=(s.split(" ")[0]||"").toLowerCase();return /^[a-zà-ú]{2,}(ar|er|ir|or)$/.test(w)&&!NAO_VERBO.test(w)}
+const PROVA_TEMPO=/\b\d+\s*\+?\s*(anos?|meses|d[eé]cadas?)\b|\bd[eé]cadas?\b/i;
 function autoridade(){
- const pub=lower1(curto(publico(),48)), res=resultado(), area=nichoNome().toLowerCase();
- const temProva=provaOk(), prova=temProva?curto(S.prova,60):"";
- const sb=S.sabe.trim().replace(/\s+/g," ").replace(/[.;!]+$/,""); const sabe=sb&&sb.length<=50?sb:"";
- const provaFrase=temProva?prova.replace(/^(eu\s+)?(j[aá]\s+)?/i,""):"";
- const frase=`Eu ajudo ${pub} a ${res}${temProva?`, e já ${lower1(provaFrase)}`:""}.`;
+ const pub=lower1(listaPt(publico())), area=nichoNome().toLowerCase();
+ const temProva=provaOk(), prova=temProva?cap(curto(limpa(S.prova),70)):"";
+ const sabe=curto(limpaSabe(S.sabe),70), assunto=sabe?(ehVerbo(sabe)?(/^fazer\s+/i.test(sabe)?sabe.replace(/^fazer\s+/i,""):"como "+sabe):sabe):area;
+ const faz=["loja","servico","b2b"].includes(S.perfil);
+ // promessa: quem + o quê, concreto (sem adjetivo vazio)
+ const acao=sabe?(ehVerbo(sabe)?sabe:"dominar "+sabe):resultado();
+ const promessa=faz&&sabe?`faço ${sabe} para ${pub}`:faz?`ajudo ${pub} a ${resultado()}`:`ensino ${pub} a ${acao}`;
+ // headline: prova tangível primeiro, depois a promessa
+ const frase=temProva?`${prova}. ${PROVA_TEMPO.test(prova)?"Hoje eu":"Eu"} ${promessa}.`:`Eu ${promessa}.`;
  const ctaBio={vender:"Fale comigo no WhatsApp ↓",audiencia:"Conteúdo novo toda semana ↓",monetizar:"Episódio novo toda semana ↓",clientes:"Diagnóstico gratuito no link ↓"}[S.objetivo]||"Comece pelo link ↓";
- const b1=[`Especialista em ${area}`,`Te ajudo a ${res}`,temProva?cap(prova):"Método simples, resultado real",ctaBio];
- const b2=[sabe?cap(sabe):cap(area)+" sem complicação",`Para ${pub}`,temProva?"✦ "+cap(prova):"✦ Do jeito que funciona na vida real",ctaBio];
- const b3=[`${cap(res)}, com método`,"Sem fórmula mágica. Sem enrolação.",temProva?cap(prova):`Para ${pub}`,ctaBio];
+ const b1=[cap(assunto),`Para ${pub}`,temProva?"✦ "+prova:"✦ Do jeito que funciona na vida real",ctaBio];
+ const b2=[temProva?prova:`${cap(assunto)} na prática`,cap(promessa),ctaBio];
+ const b3=[`${cap(assunto)}, passo a passo`,temProva?prova:"Sem fórmula mágica. Com método.",`Para ${pub}`,ctaBio];
  const bios=[b1,b2,b3].map(l=>l.filter(Boolean).join("\n"));
  const pilares=[
-  {ic:"cap",t:"Ensinar",d:`Responda as dúvidas que o seu público pesquisa sobre ${area}.`},
-  {ic:"check",t:"Provar",d:temProva?`Mostre isso em cena: ${prova}. Bastidor, antes e depois, depoimento.`:"Ainda sem prova? Crie uma esta semana: documente o processo, um antes e depois ou o retorno de um cliente."},
+  {ic:"cap",t:"Ensinar",d:`Responda as dúvidas que o seu público pesquisa sobre ${assunto}.`},
+  {ic:"check",t:"Provar",d:temProva?`Mostre isso em cena: ${lower1(prova)}. Bastidor, antes e depois, depoimento.`:"Ainda sem prova? Crie uma esta semana: documente o processo, um antes e depois ou o retorno de um cliente."},
   {ic:"link",t:"Aproximar",d:"Bastidor, rotina e opinião. É aqui que a pessoa passa a confiar em você."}
  ];
  return {frase,bios,pilares,temProva};
