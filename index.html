@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raio-X Criativo · Aléia Simões</title>
+<meta name="description" content="Descubra onde postar, quanto criar no tempo que você tem e receba ideias prontas em cima das tendências do momento.">
+<meta name="theme-color" content="#0D0A08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0D0A08;--ink:#F6EFE6;--nude:#E6D3BD;--muted:#A99785;--dim:#7C6C5E;
+ --glass:rgba(255,244,230,.045);--glass2:rgba(255,244,230,.08);--hair:rgba(230,211,189,.14);--hair2:rgba(230,211,189,.26);
+ --gold:#E2B26E;--gold2:#F6D7A4;--gold3:#B98447;--hot:#FF6F8E;--cyan:#6FE3E8;--lime:#C9F27A;--violet:#B79CFF;--orange:#FFA266;
+ --serif:'Instrument Serif',Georgia,serif;--disp:'Space Grotesk',Inter,system-ui,sans-serif;--r:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overflow-x:hidden}
+.mesh{position:fixed;inset:-20%;z-index:-2;background:
+ radial-gradient(40% 35% at 20% 15%,rgba(226,178,110,.20),transparent 70%),
+ radial-gradient(35% 30% at 85% 25%,rgba(183,156,255,.14),transparent 70%),
+ radial-gradient(45% 40% at 60% 95%,rgba(255,111,142,.12),transparent 70%);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4%,-3%,0) scale(1.06)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:var(--gold2)}
+button{font:inherit;cursor:pointer;border:none;color:inherit}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:30;background:rgba(13,10,8,.72);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid var(--hair)}
+.topin{display:flex;align-items:center;gap:12px;padding:12px 0}
+.mono{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:conic-gradient(from 210deg,var(--gold2),var(--gold3),#6B4423,var(--gold2));color:#1A110A;font-family:var(--serif);font-size:20px;font-style:italic;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 6px 20px rgba(226,178,110,.25)}
+.brand{line-height:1.1}.brand b{font-family:var(--disp);font-size:16px;letter-spacing:-.01em}.brand span{display:block;font-size:12px;color:var(--muted)}
+.sp{flex:1}
+.ghost{background:var(--glass);border:1px solid var(--hair);padding:8px 13px;border-radius:999px;font-size:13px;color:var(--nude);display:inline-flex;gap:7px;align-items:center}
+.ghost:hover{border-color:var(--hair2)}
+.steps{display:flex;gap:6px;padding:0 0 12px;overflow-x:auto;scrollbar-width:none}.steps::-webkit-scrollbar{display:none}
+.st{flex:1;min-width:86px;background:none;text-align:left;padding:0;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--dim);display:flex;flex-direction:column;gap:7px}
+.st i{height:3px;border-radius:3px;background:var(--hair);position:relative;overflow:hidden}
+.st.done{color:var(--nude)}.st.done i{background:var(--gold3)}
+.st.now{color:var(--ink)}.st.now i{background:linear-gradient(90deg,var(--gold2),var(--hot))}
+.st[disabled]{cursor:default;opacity:.6}
+main{padding:34px 0 56px}
+.view{animation:rise .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--gold)}
+h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.025em;font-weight:600}
+h1{font-size:clamp(40px,7vw,78px);line-height:.98}
+h2{font-size:clamp(30px,5vw,50px);line-height:1.02}
+h3{font-size:18px;letter-spacing:-.01em}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold2);letter-spacing:-.01em}
+.lead{font-size:17px;line-height:1.6;color:var(--nude);max-width:640px;margin:14px 0 0}
+.stephead{display:flex;align-items:flex-end;gap:22px;margin-bottom:6px}
+.bignum{font-family:var(--serif);font-style:italic;font-size:clamp(70px,11vw,120px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(246,215,164,.55)}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:780px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.glass{background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid var(--hair);border-radius:var(--r);padding:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.pick{position:relative;background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid var(--hair);border-radius:var(--r);padding:18px;text-align:left;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden}
+.pick:hover{transform:translateY(-3px);border-color:var(--hair2)}
+.pick .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(226,178,110,.1);border:1px solid rgba(226,178,110,.25);color:var(--gold2)}
+.pick b{font-size:15.5px;display:block}.pick small{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin-top:3px}
+.pick.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 18px 40px -20px rgba(226,178,110,.6);background:linear-gradient(160deg,rgba(226,178,110,.18),rgba(226,178,110,.03))}
+.pick.on .ico{background:var(--gold);color:#1A110A}
+.pick .tick{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;border:1px solid var(--hair2);display:grid;place-items:center}
+.pick.on .tick{background:var(--gold);border-color:var(--gold);color:#1A110A}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--glass);border:1px solid var(--hair);padding:9px 15px;border-radius:999px;font-size:14px;color:var(--nude);transition:.15s}
+.chip:hover{border-color:var(--hair2)}
+.chip.on{background:var(--ink);color:#120D09;border-color:var(--ink);font-weight:600}
+.sec{margin-top:30px}
+.lab{display:block;font-weight:600;font-size:14px;margin-bottom:11px;color:var(--ink);letter-spacing:.01em}
+.lab small{font-weight:400;color:var(--muted)}
+input[type=text],select,input[type=time]{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--hair);color:var(--ink);border-radius:14px;padding:14px 15px;font:inherit;font-size:15px;outline:none;transition:border-color .2s;color-scheme:dark}
+input:focus,select:focus{border-color:var(--gold)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:36px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold3));color:#1A110A;font-weight:700;padding:15px 24px;border-radius:999px;font-size:15px;box-shadow:0 14px 34px -12px rgba(226,178,110,.7),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn[disabled]{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.btn2{display:inline-flex;align-items:center;gap:8px;background:var(--glass2);border:1px solid var(--hair);padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink);text-decoration:none}
+.btn2:hover{border-color:var(--hair2)}
+.hint{font-size:13px;color:var(--dim);line-height:1.5}
+.mini{font-size:13px;color:var(--muted);line-height:1.55}
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;min-height:60vh}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.scan{position:relative;aspect-ratio:1;width:100%;max-width:400px;margin:0 auto}
+.scan .disc{position:absolute;inset:0;border-radius:50%;border:1px solid var(--hair);background:radial-gradient(circle,rgba(226,178,110,.08),transparent 65%)}
+.scan .disc.d2{inset:14%}.scan .disc.d3{inset:28%}
+.scan .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 300deg,rgba(246,215,164,.35) 355deg,transparent 360deg);animation:spin 5s linear infinite;mask:radial-gradient(circle,transparent 18%,#000 19%)}
+.scan .core{position:absolute;inset:38%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold3) 60%,#5B3A1E);color:#1A110A;font-family:var(--serif);font-style:italic;font-size:clamp(26px,4vw,38px);box-shadow:0 0 90px rgba(226,178,110,.5)}
+.blip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:14px;background:rgba(20,15,11,.85);border:1px solid var(--hair2);font-size:12.5px;white-space:nowrap;box-shadow:0 14px 30px rgba(0,0,0,.45);animation:bob 5s ease-in-out infinite;backdrop-filter:blur(8px)}
+.blip b{color:var(--gold2)}
+.blip i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{50%{transform:translateY(-7px)}}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+@media(max-width:500px){.feats{grid-template-columns:1fr}}
+.feat{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:var(--glass);border:1px solid var(--hair);font-size:13.5px;line-height:1.45;color:var(--nude)}
+.feat .ico2{color:var(--gold2);margin-top:1px}
+.feat b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.fact{display:flex;gap:14px;align-items:center;margin-top:26px;padding:15px 18px;border-radius:18px;background:linear-gradient(100deg,rgba(183,156,255,.10),rgba(255,111,142,.06));border:1px solid rgba(183,156,255,.22);font-size:14px;line-height:1.5;color:var(--nude)}
+.fact b{color:var(--ink)}
+.fact .ico2{color:var(--violet)}
+/* autoridade */
+.cert{position:relative;border-radius:26px;padding:26px;background:linear-gradient(160deg,#241A12,#140F0B 60%);border:1px solid rgba(226,178,110,.35);box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 0 0 6px rgba(226,178,110,.05)}
+.cert:after{content:"";position:absolute;inset:10px;border-radius:18px;border:1px solid rgba(226,178,110,.15);pointer-events:none}
+.quote{font-family:var(--serif);font-size:clamp(26px,3.4vw,34px);line-height:1.18;color:var(--ink);margin:12px 0 20px}
+.quote:before{content:"“";color:var(--gold)}.quote:after{content:"”";color:var(--gold)}
+.pil{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--nude);padding:10px 0;border-top:1px solid var(--hair)}
+.pil .ico2{color:var(--gold2);margin-top:2px}.pil b{color:var(--ink)}
+.bio{position:relative;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid var(--hair);white-space:pre-line;font-size:14px;line-height:1.55}
+.bio .cp{display:flex;width:max-content;margin:10px 0 0 auto;padding:7px 12px;font-size:12px;white-space:normal}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+/* redes */
+.lane{position:relative;padding:20px;border-radius:var(--r);background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid var(--hair);overflow:hidden}
+.lane .n{font-family:var(--serif);font-style:italic;font-size:44px;line-height:.9;color:var(--gold2)}
+.lane h3{margin:10px 0 4px}
+.lane:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--gold2),transparent)}
+.net{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 9px;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid var(--hair);font-size:13px;font-weight:600;color:var(--ink)}
+.net i{width:9px;height:9px;border-radius:50%}
+.why{margin-top:16px;padding:16px 18px;border-radius:18px;border:1px dashed var(--hair2);font-size:14.5px;line-height:1.55;color:var(--nude)}
+/* tempo */
+.dial{display:flex;align-items:baseline;gap:10px}
+.dial .v{font-family:var(--disp);font-weight:600;font-size:76px;line-height:.9;letter-spacing:-.05em;background:linear-gradient(180deg,var(--ink),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--gold) var(--p,25%),rgba(255,255,255,.1) var(--p,25%));outline:none;margin:14px 0 6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ink);border:5px solid var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.5);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ink);border:5px solid var(--gold);cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.tile{padding:12px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--hair)}
+.tile .ico2{color:var(--gold2)}.tile .k{font-family:var(--disp);font-weight:600;font-size:22px;margin-top:8px;letter-spacing:-.02em}.tile .t{font-size:12px;color:var(--muted)}
+.bar{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:3px;margin-top:6px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font-size:13px;color:var(--nude);margin-top:14px}
+.legend span{display:flex;align-items:center;gap:8px}.legend i{width:9px;height:9px;border-radius:3px;flex:none}.legend b{margin-left:auto;color:var(--ink);font-weight:600}
+.flow{display:grid;gap:6px;margin-top:10px}
+.flow div{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--hair);font-size:14px}
+.flow b{font-family:var(--disp)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:14px}
+.day{border-radius:16px;padding:10px;background:rgba(0,0,0,.22);border:1px solid var(--hair);min-height:132px;display:flex;flex-direction:column;gap:6px}
+.day>b{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:600}
+.blk{border-radius:10px;padding:7px 8px;font-size:12px;line-height:1.3;font-weight:600;background:rgba(255,255,255,.05);border-left:3px solid var(--c);color:var(--ink)}
+.blk.free{border:1px dashed var(--hair);color:var(--dim);background:none;font-weight:500}
+@media(max-width:640px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:auto}}
+/* ideias */
+.hs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.tr{flex:none;width:248px;scroll-snap-align:start;text-align:left;padding:16px;border-radius:20px;background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid var(--hair);display:flex;flex-direction:column;gap:8px;transition:.2s}
+.tr:hover{border-color:var(--hair2);transform:translateY(-2px)}
+.tr.on{border-color:var(--hot);box-shadow:0 0 0 1px var(--hot),0 18px 40px -22px rgba(255,111,142,.8);background:linear-gradient(160deg,rgba(255,111,142,.14),rgba(255,111,142,.02))}
+.tr .no{font-family:var(--serif);font-style:italic;font-size:30px;line-height:.8;color:var(--gold2)}
+.tr .t{font-weight:600;font-size:15px}
+.tr .w{font-size:12.5px;color:var(--muted);line-height:1.45}
+.hot{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--hot)}
+.hot:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--hot);box-shadow:0 0 8px var(--hot)}
+.dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%}
+.studio{display:grid;grid-template-columns:270px 1fr;gap:26px;align-items:center;padding:26px;border-radius:28px;background:linear-gradient(150deg,#21170F,#120D0A 70%);border:1px solid rgba(226,178,110,.28);position:relative;overflow:hidden}
+.studio:before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(255,111,142,.22),transparent 65%)}
+@media(max-width:760px){.studio{grid-template-columns:1fr;padding:18px}}
+.phone{position:relative;width:250px;max-width:100%;aspect-ratio:9/18.5;margin:0 auto;border-radius:38px;padding:9px;background:linear-gradient(145deg,#3A2C20,#120D0A);box-shadow:0 30px 60px -20px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.12)}
+.screen{position:relative;height:100%;border-radius:30px;overflow:hidden;background:var(--g,linear-gradient(160deg,#4A2C3A,#1B1420 55%,#0F0B10));display:flex;flex-direction:column;justify-content:center;padding:18px}
+.screen:after{content:"";position:absolute;inset:0;background:radial-gradient(80% 50% at 30% 20%,rgba(255,255,255,.14),transparent 60%);animation:light 6s ease-in-out infinite alternate}
+@keyframes light{to{transform:translate(20%,30%)}}
+.screen .plat{position:absolute;top:16px;left:16px;font-size:11px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.85);z-index:1}
+.screen .ost{position:relative;z-index:1;font-family:var(--disp);font-weight:700;font-size:19px;line-height:1.15;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.screen .ost mark{background:var(--gold2);color:#1A110A;padding:0 5px;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.screen .side{position:absolute;right:12px;bottom:70px;display:flex;flex-direction:column;gap:14px;z-index:1;color:#fff}
+.screen .side svg{width:22px;height:22px}
+.screen .cap{position:absolute;left:14px;right:52px;bottom:24px;font-size:11px;line-height:1.35;color:rgba(255,255,255,.85);z-index:1}
+.screen .prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.2);z-index:1}
+.screen .prog i{display:block;height:100%;width:0;background:#fff;animation:prog 6s linear infinite}
+@keyframes prog{to{width:100%}}
+.script{position:relative;z-index:1}
+.script .tag0{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.beat{display:grid;grid-template-columns:54px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--hair)}
+.beat .tm{font-family:var(--disp);font-size:12px;font-weight:600;color:var(--gold2);letter-spacing:.06em;padding-top:2px}
+.beat p{margin:0;font-size:15px;line-height:1.55;color:var(--nude)}.beat p b{color:var(--ink);display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px;font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.meta span{font-size:12px;color:var(--nude);padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--hair)}
+.live{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.live a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);padding:13px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--hair);font-size:14px;font-weight:600}
+.live a:hover{border-color:var(--gold)}.live a .ico2{color:var(--gold2)}.live a span{margin-left:auto;color:var(--dim)}
+.saved{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--hair);font-size:14px;line-height:1.45}
+.saved .k{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold2);line-height:1;width:28px}
+.x{background:none;color:var(--dim);padding:2px 6px;font-size:18px}
+/* agenda */
+.ev{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--hair);flex-wrap:wrap}
+.ev:first-of-type{border-top:none}
+.ev .l{display:flex;gap:12px;align-items:center}
+.ev .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(226,178,110,.1);border:1px solid rgba(226,178,110,.25);color:var(--gold2)}
+.ev small{color:var(--muted)}
+/* resumo */
+.sum p{margin:6px 0;color:var(--nude);font-size:14.5px;line-height:1.55}
+.sum h3{display:flex;gap:10px;align-items:center;margin-bottom:6px}.sum h3 .ico2{color:var(--gold2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--ink);color:#120D09;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;transition:.35s cubic-bezier(.2,.7,.2,1);z-index:60;box-shadow:0 14px 36px rgba(0,0,0,.5);display:flex;gap:8px;align-items:center}
+.toast.show{transform:translate(-50%,0)}
+footer{border-top:1px solid var(--hair);padding:24px 0 34px;color:var(--dim);font-size:13px;line-height:1.6}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media print{.mesh,.grain,header.top,.nav,.noprint,footer{display:none!important}body{background:#fff;color:#111}.glass,.cert,.lane{background:#fff!important;border-color:#ccc;color:#111;box-shadow:none}.sum p,.lead,.mini{color:#333}em.s{color:#8a5a20}}
+</style>
+</head>
+<body>
+<div class="mesh"></div><div class="grain"></div>
+<header class="top"><div class="wrap">
+ <div class="topin">
+  <div class="mono">AS</div>
+  <div class="brand"><b>Raio-X Criativo</b><span>por Aléia Simões</span></div>
+  <div class="sp"></div>
+  <button class="ghost" data-act="reset" title="Começar de novo"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>Recomeçar</button>
+ </div>
+ <nav class="steps" id="steps"></nav>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap">Raio-X Criativo · uma ferramenta de <b style="color:var(--nude)">Aléia Simões</b>, estrategista digital e especialista em redes sociais. Os números citados vêm de pesquisas públicas de 2025 e 2026. Suas respostas ficam salvas só neste aparelho.</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+/* ======================== DADOS ======================== */
+const STEPS = ["Início","De onde você vem","Sua autoridade","Para onde vai","Seu tempo","Ideias","Agenda","Meu plano"];
+
+const PERFIS = [
+ {id:"zero",ic:"seed",t:"Estou começando do zero",d:"Ainda não vendo nada pela internet"},
+ {id:"info",ic:"cap",t:"Infoprodutor",d:"Curso, mentoria, e-book ou comunidade"},
+ {id:"loja",ic:"bag",t:"Loja ou produto físico",d:"Vendo produtos, online ou no bairro"},
+ {id:"servico",ic:"spark",t:"Prestador de serviço",d:"Estética, foto, reforma, saúde, consultoria…"},
+ {id:"b2b",ic:"brief",t:"Agência ou B2B",d:"Vendo para outras empresas"},
+ {id:"criador",ic:"cam",t:"Criador de conteúdo",d:"Quero crescer e ganhar com as plataformas"}
+];
+
+const NICHOS = {
+ beleza:{n:"Moda e beleza",em:"💄",pub:"mulheres que querem se sentir bonitas sem gastar muito",res:"montar looks e autocuidado que valorizam",temas:["skincare simples","look de fim de ano","maquiagem de 5 minutos","a peça certa para o seu corpo","autocuidado com pouco dinheiro","cuidado com o cabelo em casa"],kw:"skincare"},
+ fitness:{n:"Saúde e fitness",em:"💪",pub:"quem quer ter mais disposição sem rotina maluca",res:"criar hábito de treino e alimentação",temas:["treino de 15 minutos em casa","lanche pós-treino","a volta aos treinos","sono e disposição","os erros que travam o resultado","rotina saudável de verdade"],kw:"treino em casa"},
+ comida:{n:"Alimentação e receitas",em:"🍰",pub:"quem quer comer bem ou vender comida",res:"cozinhar fácil e vender mais",temas:["receita com 3 ingredientes","marmita da semana","doce para vender no fim de ano","ceia de Natal econômica","o preço de uma receita","bastidor da cozinha"],kw:"receita fácil"},
+ casa:{n:"Casa, decoração e reforma",em:"🏡",pub:"quem quer uma casa bonita gastando pouco",res:"transformar ambientes com pouco dinheiro",temas:["um cantinho transformado","organização em 10 minutos","decoração de Natal barata","reforma sem prejuízo","o custo real de uma reforma","achadinhos para casa"],kw:"decoração"},
+ mae:{n:"Maternidade e família",em:"👶",pub:"mães que querem uma rotina mais leve",res:"organizar a rotina com os filhos",temas:["rotina com criança pequena","lanche para a escola","atividades para as férias","divisão das tarefas de casa","tempo para si sendo mãe","presente para criança"],kw:"rotina com filhos"},
+ financas:{n:"Finanças e renda extra",em:"💰",pub:"quem quer organizar o dinheiro e ganhar mais",res:"sair do aperto e criar renda extra",temas:["planilha de gastos","o 13º salário","renda extra com o que você já sabe","metas financeiras para 2027","a saída das dívidas","investimento com pouco dinheiro"],kw:"renda extra"},
+ marketing:{n:"Marketing e negócios",em:"📈",pub:"empreendedores que querem vender mais pela internet",res:"vender todo dia com conteúdo e anúncios",temas:["bio que vende","atendimento no WhatsApp","anúncio com pouco dinheiro","conteúdo que gera venda","precificação","IA no negócio"],kw:"marketing digital"},
+ educacao:{n:"Educação e carreira",em:"📚",pub:"quem quer aprender algo novo ou mudar de carreira",res:"aprender mais rápido e se destacar",temas:["estudo inteligente","currículo","entrevista de emprego","inglês no dia a dia","preparação para concurso","produtividade nos estudos"],kw:"como estudar"},
+ pets:{n:"Pets",em:"🐾",pub:"tutores que querem um pet feliz e saudável",res:"cuidar melhor do pet",temas:["alimentação do pet","brinquedo caseiro","pet e fogos de fim de ano","banho em casa","viagem com pet","comportamento do pet"],kw:"cachorro"},
+ tech:{n:"Tecnologia e eletrônicos",em:"📱",pub:"quem quer aproveitar melhor a tecnologia",res:"escolher e usar bem os aparelhos",temas:["compra de celular","truques escondidos do celular","comparação de aparelhos","presente tech até R$ 200","IA no dia a dia","configurações que ninguém faz"],kw:"celular"},
+ local:{n:"Serviço local",em:"📍",pub:"clientes da sua cidade ou bairro",res:"atrair clientes da região",temas:["bastidor do atendimento","antes e depois de cliente","a pergunta que todo cliente faz","promoção da semana","um dia no negócio","comprar no bairro"],kw:"perto de mim"},
+ b2b:{n:"B2B e consultoria",em:"🏢",pub:"donos de empresa e gestores",res:"resolver um problema de negócio",temas:["erros que custam caro para empresas","um caso de cliente","medição de resultado","processos que economizam tempo","tendências do mercado","rotina do gestor"],kw:"gestão empresarial"},
+ dev:{n:"Desenvolvimento pessoal",em:"🧠",pub:"quem quer evoluir na vida e no trabalho",res:"criar hábitos e foco",temas:["hábitos que mudam a rotina","procrastinação","metas para 2027","autoconfiança","rotina da manhã","limites e saúde mental"],kw:"produtividade"}
+};
+
+const REDES = [
+ {id:"instagram",n:"Instagram",c:"linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)"},
+ {id:"tiktok",n:"TikTok",c:"linear-gradient(135deg,#25F4EE,#111 45%,#FE2C55)"},
+ {id:"youtube",n:"YouTube",c:"#FF0033"},
+ {id:"whatsapp",n:"WhatsApp",c:"#1FAF5B"},
+ {id:"facebook",n:"Facebook",c:"#1877F2"},
+ {id:"linkedin",n:"LinkedIn",c:"#0A66C2"},
+ {id:"pinterest",n:"Pinterest",c:"#E60023"},
+ {id:"google",n:"Google (Perfil de Empresa)",c:"#4285F4"},
+ {id:"tiktokshop",n:"TikTok Shop",c:"linear-gradient(135deg,#FE2C55,#111)"},
+ {id:"marketplace",n:"Marketplace",c:"#6B5B4D"},
+ {id:"lista",n:"Lista de contatos / e-mail",c:"#8C6A3F"},
+ {id:"live",n:"Live",c:"#7A5CFF"}
+];
+const RED = Object.fromEntries(REDES.map(r=>[r.id,r]));
+
+const ESTAGIOS = ["Ainda não tenho perfil","Até 1 mil seguidores","1 mil a 10 mil","10 mil a 50 mil","Mais de 50 mil"];
+
+const OBJETIVOS = [
+ {id:"vender",ic:"coin",t:"Vender meu produto ou serviço",d:"Quero clientes pagando"},
+ {id:"audiencia",ic:"mega",t:"Crescer e virar referência",d:"Quero ser lembrado no meu assunto"},
+ {id:"monetizar",ic:"play",t:"Ganhar das plataformas e publis",d:"Monetização, parcerias e TikTok Shop"},
+ {id:"clientes",ic:"link",t:"Fechar contratos maiores",d:"Clientes empresariais ou ticket alto"}
+];
+
+const FACTS = [
+ "<b>46%</b> das conversões de compra com Reels acontecem nos <b>2 primeiros segundos</b> do vídeo (Meta).",
+ "Postar de <b>2 a 5 vezes por semana</b> já coloca a conta na faixa que o algoritmo premia. O maior salto vem de sair de 1 post (Buffer).",
+ "<b>81%</b> já compraram por indicação de um criador, mas só <b>20%</b> clicam na hora. A decisão vem depois de pesquisar (YouPix e Nielsen).",
+ "A mediana fica perto de <b>500 visualizações</b> por vídeo. Viral é exceção; constância é a regra.",
+ "<b>68%</b> das buscas no Google terminam sem nenhum clique. Responder dúvidas em vídeo virou SEO.",
+ "No TikTok Shop, as <b>lives fazem 20%</b> das vendas no Brasil, o dobro da fatia nos EUA.",
+ "Metade dos inscritos numa aula ao vivo não aparece. <b>A audiência enche a sala; a live fecha.</b>",
+ "<b>62%</b> dizem que o número de seguidores pesa pouco ou nada na hora de confiar em alguém."
+];
+
+/* Radar de tendências: curadoria de dezembro de 2026 */
+const RADAR_DATA = "dezembro de 2026";
+const TRENDS = [
+ {id:"retro",em:"🗓️",n:"Retrospectiva 2026",onde:["instagram","tiktok","youtube"],w:"Dezembro é o mês em que todo mundo olha para trás. Retrospectiva com números reais engaja e prova autoridade.",m:"O que eu aprendi sobre {tema} em 2026 (em 5 cenas)",a:"Use um áudio nostálgico em alta e uma cena por mês.",fmt:"Reels ou carrossel"},
+ {id:"metas",em:"🎯",n:"Virada para 2027",onde:["instagram","tiktok","youtube","linkedin"],w:"Metas e recomeço dominam a virada do ano. A pessoa quer um plano, não uma frase motivacional.",m:"3 erros com {tema} que eu não vou repetir em 2027",a:"Texto grande na tela, um item por corte.",fmt:"Vídeo curto"},
+ {id:"natal",em:"🎁",n:"Natal e presentes",onde:["instagram","tiktok","pinterest","tiktokshop"],w:"Fim de ano é pico de intenção de compra. Guia de presente por faixa de preço salva e vende.",m:"Natal sem perrengue: {tema} em 3 passos",a:"Mostre o produto na mão e o preço na tela.",fmt:"Vídeo curto ou carrossel"},
+ {id:"simmas",em:"⚖️",n:"“Sim… mas” (tela dividida)",onde:["instagram","tiktok"],w:"Formato de tela dividida que mostra o lado bom e o lado real de algo. Honesto, gera comentário.",m:"Sim, {tema} funciona. Mas ninguém te conta que…",a:"Tela dividida: lado bom à esquerda, lado real à direita.",fmt:"Reels"},
+ {id:"realidade",em:"🫖",n:"Chá de realidade",onde:["tiktok","instagram","youtube"],w:"A tendência de 2026 é trocar a fantasia pela vida real e pela curiosidade. Bastidor sem filtro prende.",m:"A verdade sobre {tema} que ninguém posta",a:"Grave sem roteiro decorado, olhando para a câmera.",fmt:"Vídeo curto"},
+ {id:"potencial",em:"🌅",n:"Rotina da melhor versão",onde:["tiktok","instagram","youtube"],w:"Rotinas e hábitos para virar a melhor versão de si estão entre as trends do ano. Funciona em qualquer nicho.",m:"Minha rotina real para {resultado}",a:"Cortes rápidos de 1 segundo, com o horário na tela.",fmt:"Vídeo curto"},
+ {id:"zoom",em:"🔍",n:"Texto pequeno com zoom",onde:["instagram","tiktok"],w:"Um texto minúsculo que a pessoa precisa parar para ler. Segura a atenção e aumenta o tempo de tela.",m:"Leia o texto pequeno: o erro com {tema} que sai caro",a:"Comece com o texto ilegível e aproxime aos poucos.",fmt:"Reels"},
+ {id:"microdrama",em:"🎬",n:"Microdrama em episódios",onde:["youtube","tiktok","instagram"],w:"Microdramas verticais passaram de 6,5 bilhões de visualizações no primeiro semestre de 2026. Série faz a pessoa voltar.",m:"Episódio 1: a cliente que quase desistiu por causa de {tema}",a:"Termine cada episódio com uma pergunta, mas entregue algo útil em todos.",fmt:"Série de vídeos curtos"},
+ {id:"storytime",em:"🗣️",n:"Storytime olhando para a câmera",onde:["instagram","tiktok","youtube"],w:"Vídeo direto para a câmera contando uma história segue entre os formatos que mais funcionam em 2026.",m:"Deixa eu te contar o dia em que eu errei feio com {tema}",a:"Primeira frase já no meio da história.",fmt:"Vídeo curto"},
+ {id:"mistura",em:"🧩",n:"Misture universos",onde:["instagram","tiktok","linkedin"],w:"A trend de não se limitar a um nicho só: explicar seu assunto com outro universo deixa o conteúdo memorável.",m:"{tema} explicado como se fosse {universo}",a:"Use um elemento visual do outro universo logo no início.",fmt:"Vídeo curto ou carrossel"},
+ {id:"comofaco",em:"❓",n:"“Como eu faço…?”",onde:["youtube","tiktok","instagram","google"],w:"As buscas viraram conversa: perguntas do tipo “como eu faço” bateram recorde. Responder dúvidas vira SEO.",m:"A dúvida que mais chega no meu direct sobre {tema}",a:"Fale a pergunta exata no começo e escreva na tela.",fmt:"Vídeo curto ou longo"},
+ {id:"tutorial",em:"🧪",n:"Tutorial real com prova",onde:["youtube","tiktok","instagram","tiktokshop"],w:"Tutoriais práticos e depoimentos reais estão entre os formatos curtos que mais ficam em alta em 2026.",m:"{tema} em 30 segundos, com o resultado real no final",a:"Mostre o resultado no primeiro segundo e volte para o passo a passo.",fmt:"Vídeo curto"},
+ {id:"nostalgia",em:"📼",n:"Áudio nostálgico",onde:["instagram","tiktok"],w:"Os Reels de novembro e dezembro estão tomados por MPB, sertanejo ao vivo e samba nostálgico.",m:"Antes e depois: {tema}, com a música que marcou a sua infância",a:"Busque o áudio com a setinha de “em alta” no app.",fmt:"Reels"}
+];
+const UNIVERSOS = ["uma novela das nove","uma partida de futebol","uma receita de bolo","um reality show","um jogo de videogame","uma viagem de férias"];
+
+const HOOKS = [
+ {id:"erro",n:"Erro",t:"O erro que quase todo mundo comete com {tema}"},
+ {id:"confissao",n:"Confissão",t:"Eu demorei anos para entender isso sobre {tema}"},
+ {id:"resultado",n:"Resultado",t:"O que mudou quando eu levei {tema} a sério"},
+ {id:"pergunta",n:"Pergunta",t:"Sabe por que {tema} não está funcionando para você?"},
+ {id:"contraste",n:"Contraste",t:"{tema}: como eu fazia antes e como eu faço hoje"},
+ {id:"mito",n:"Mito",t:"O maior mito sobre {tema}"},
+ {id:"lista",n:"Lista",t:"3 coisas sobre {tema} que eu queria ter sabido antes"},
+ {id:"pov",n:"POV",t:"POV: você finalmente entendeu {tema}"}
+];
+
+/* ======================== ESTADO ======================== */
+const DEF = {step:0,perfil:null,nicho:null,nichoTxt:"",estagio:null,redes:[],sabe:"",prova:"",publico:"",objetivo:null,local:null,horas:5,hoje:2,trend:null,hook:null,idea:null,salvas:[],ag:{gravaDia:"SU",gravaHora:"09:00",postaDias:["TU","TH"],postaHora:"19:00",resp:true,radar:true}};
+let S;
+try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("rxcriativo")||"{}"));S.ag=Object.assign({},DEF.ag,S.ag||{});}catch(e){S=JSON.parse(JSON.stringify(DEF));}
+function save(){try{localStorage.setItem("rxcriativo",JSON.stringify(S))}catch(e){}}
+
+/* ======================== UTIL ======================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200)}
+function netPill(id){const r=RED[id];if(!r)return"";return `<span class="pill net" style="background:${r.c}">${esc(r.n)}</span>`}
+function nicho(){return NICHOS[S.nicho]||null}
+function nichoNome(){return S.nicho==="outro"?(S.nichoTxt||"seu assunto"):(nicho()?nicho().n:"seu assunto")}
+function publico(){return S.publico.trim()||(nicho()?nicho().pub:"seu cliente ideal")}
+function publicoCurto(){const p=publico();return p.split(" ").slice(0,3).join(" ")}
+function resultado(){return (nicho()?nicho().res:"ter resultado")}
+function temas(){if(S.nicho==="outro"){const b=S.nichoTxt||"seu assunto";return [b,"primeiros passos em "+b,"erros comuns em "+b,"o custo real de "+b,"a rotina de quem vive de "+b,"dúvidas sobre "+b]}return nicho()?nicho().temas:["seu assunto"]}
+
+/* ======================== LÓGICA ======================== */
+function stack(){
+ const p=S.perfil,o=S.objetivo,n=S.nicho,loc=S.local;
+ let vit=["instagram"],conf=["instagram"],bal=["whatsapp"],ativo=["lista"],depois=[],porque="";
+ if(p==="b2b"||o==="clientes"&&p!=="loja"){vit=["linkedin"];conf=["instagram","youtube"];bal=["whatsapp","linkedin"];ativo=["lista"];depois=["tiktok","pinterest"];porque="Quem decide compra em empresa está no LinkedIn. Casos reais no Instagram e no YouTube geram confiança."}
+ else if(p==="loja"){if(loc){vit=["instagram"];conf=["instagram","google"];bal=["whatsapp"];depois=["linkedin","youtube"];porque="Cliente perto de você descobre no Instagram e no Google. O WhatsApp fecha a venda e traz a recompra."}else{vit=["tiktok","tiktokshop"];conf=["instagram","marketplace"];bal=["whatsapp","tiktokshop"];depois=["linkedin"];porque="Produto para todo o Brasil vende por descoberta: vídeo e loja no mesmo lugar. Marketplace dá confiança e volume."}}
+ else if(p==="info"){vit=["instagram","tiktok"];conf=["youtube","live"];bal=["whatsapp"];depois=["pinterest"];porque="Infoproduto vende com confiança: vídeo curto atrai, vídeo longo e live convencem, lista e WhatsApp fecham."}
+ else if(p==="servico"){vit=["instagram"];conf=loc!==false?["google","instagram"]:["instagram","youtube"];bal=["whatsapp"];depois=["linkedin","tiktokshop"];porque="Serviço vende com prova: antes e depois, bastidor e depoimento. O WhatsApp é o seu balcão."}
+ else if(p==="criador"||o==="monetizar"){vit=["tiktok","youtube"];conf=["youtube","instagram"];bal=["instagram","live"];ativo=["lista"];depois=["linkedin"];porque="Para monetizar, o alcance vem do TikTok e do YouTube. A comunidade fica no Instagram e na live."}
+ else {vit=[o==="vender"?"instagram":"tiktok"];conf=["instagram"];bal=["whatsapp"];depois=["linkedin","youtube","pinterest"];porque="Começando do zero, foque em UMA rede de descoberta e no WhatsApp por 90 dias. Constância vence quantidade de redes."}
+ if(["beleza","casa","comida"].includes(n)&&!vit.includes("pinterest")&&p!=="b2b"){conf=[...conf,"pinterest"];depois=depois.filter(x=>x!=="pinterest")}
+ if(n==="local"&&!conf.includes("google")){conf=[...conf,"google"]}
+ return {vit,conf,bal,ativo,depois,porque};
+}
+
+function plano(){
+ const h=+S.horas, st=stack(), temYT=[...st.vit,...st.conf].includes("youtube"), temLive=[...st.conf,...st.bal].includes("live")||S.perfil==="info";
+ let p;
+ if(h<=2)p={curtos:2,carrossel:0,stories:3,longo:0,live:0,txtLive:"—",txtLongo:"—"};
+ else if(h<=5)p={curtos:3,carrossel:1,stories:7,longo:0,live:0.25,txtLive:"1 por mês",txtLongo:"—"};
+ else if(h<=10)p={curtos:5,carrossel:1,stories:7,longo:temYT?0.5:0,live:0.5,txtLive:"a cada 15 dias",txtLongo:temYT?"a cada 15 dias":"—"};
+ else p={curtos:7,carrossel:2,stories:7,longo:temYT?1:0,live:1,txtLive:"toda semana",txtLongo:temYT?"toda semana":"—"};
+ if(!temLive&&p.live){p.live=0;p.txtLive="opcional"}
+ const min=h*60;
+ const parts=[["Roteiro",0.15,"var(--violet)"],["Gravação em lote",0.30,"var(--cyan)"],["Edição",0.25,"var(--orange)"],["Postar e legendar",0.10,"var(--pink)"],["Responder e conversar",0.20,"var(--green)"]].map(([n,f,c])=>({n,c,m:Math.round(min*f)}));
+ return Object.assign(p,{parts,h});
+}
+
+const DIAS=[["MO","SEG"],["TU","TER"],["WE","QUA"],["TH","QUI"],["FR","SEX"],["SA","SÁB"],["SU","DOM"]];
+function semana(){
+ const p=plano(), a=S.ag, d={};DIAS.forEach(([k])=>d[k]=[]);
+ d[a.gravaDia].push(["grava","Gravar em lote"]);
+ let posts=Math.max(2,Math.min(7,p.curtos));
+ let dias=a.postaDias.length?a.postaDias.slice():["TU","TH"];
+ const order=DIAS.map(x=>x[0]);
+ let i=0;
+ while(posts>0&&i<14){const k=dias[i%dias.length];d[k].push(["posta","Postar vídeo"]);posts--;i++;if(i>=dias.length&&posts>0){const extra=order.find(o=>!dias.includes(o)&&o!==a.gravaDia&&!d[o].some(b=>b[0]==="posta"));if(extra)dias.push(extra);}}
+ if(p.carrossel){const k=order.find(o=>!d[o].length)||"WE";d[k].push(["posta","Carrossel"]);if(p.carrossel>1){const k2=order.filter(o=>o!==k).find(o=>!d[o].some(b=>b[1].includes("Carrossel"))&&o!==a.gravaDia)||"SA";d[k2].push(["posta","Carrossel"])}}
+ if(p.longo){d[a.gravaDia==="SA"?"SU":"SA"].push(["longo",p.longo>=1?"Vídeo longo":"Longo (quinzenal)"])}
+ if(p.live){d["WE"].push(["live",p.live>=1?"Live":"Live ("+p.txtLive+")"])}
+ const storyDays=p.stories>=7?order:["MO","WE","FR"];
+ storyDays.forEach(k=>{if(k!==a.gravaDia||p.stories>=7)d[k].push(["story","Stories"])});
+ if(a.resp){["MO","TU","TH","FR"].forEach(k=>d[k].push(["resp","Responder · 15 min"]))}
+ return d;
+}
+
+function hojePlano(){
+ const min=Math.round(S.hoje*60);
+ const curtos=Math.max(1,Math.floor(min/25));
+ const carrosseis=Math.max(1,Math.floor(min/40));
+ const etapas=[["Roteirizar",0.18],["Gravar tudo de uma vez",0.32],["Editar",0.30],["Legendar e agendar",0.10],["Responder",0.10]].map(([n,f])=>[n,Math.max(5,Math.round(min*f))]);
+ return {min,curtos,carrosseis,etapas};
+}
+
+const SEM_PROVA=/^\s*(n[aã]o\s*(sei|tenho|tem|possuo|lembro)|nenhum|nenhuma|nada|ainda\s*n[aã]o|sem\s*(prova|resultado)|n\/a|na|nao|não|-+|\?+|\.+|x+)\s*[.!?]*\s*$/i;
+function provaOk(){const p=S.prova.trim();return p.length>=4&&!SEM_PROVA.test(p)&&!/^n[aã]o\s/i.test(p)}
+function curto(s,max){s=String(s||"").trim().replace(/\s+/g," ").replace(/[.;!]+$/,"");if(s.length<=max)return s;let c=s.split(/[,.;:]| e | ou /)[0].trim();if(c.length>max){c=c.split(" ").reduce((a,w)=>((a+" "+w).trim().length<=max?(a+" "+w).trim():a),"")}return c}
+function lower1(s){return s?s.charAt(0).toLowerCase()+s.slice(1):s}
+function autoridade(){
+ const pub=lower1(curto(publico(),48)), res=resultado(), area=nichoNome().toLowerCase();
+ const temProva=provaOk(), prova=temProva?curto(S.prova,60):"";
+ const sb=S.sabe.trim().replace(/\s+/g," ").replace(/[.;!]+$/,""); const sabe=sb&&sb.length<=50?sb:"";
+ const provaFrase=temProva?prova.replace(/^(eu\s+)?(j[aá]\s+)?/i,""):"";
+ const frase=`Eu ajudo ${pub} a ${res}${temProva?`, e já ${lower1(provaFrase)}`:""}.`;
+ const ctaBio={vender:"Fale comigo no WhatsApp ↓",audiencia:"Conteúdo novo toda semana ↓",monetizar:"Episódio novo toda semana ↓",clientes:"Diagnóstico gratuito no link ↓"}[S.objetivo]||"Comece pelo link ↓";
+ const b1=[`Especialista em ${area}`,`Te ajudo a ${res}`,temProva?cap(prova):"Método simples, resultado real",ctaBio];
+ const b2=[sabe?cap(sabe):cap(area)+" sem complicação",`Para ${pub}`,temProva?"✦ "+cap(prova):"✦ Do jeito que funciona na vida real",ctaBio];
+ const b3=[`${cap(res)}, com método`,"Sem fórmula mágica. Sem enrolação.",temProva?cap(prova):`Para ${pub}`,ctaBio];
+ const bios=[b1,b2,b3].map(l=>l.filter(Boolean).join("\n"));
+ const pilares=[
+  {ic:"cap",t:"Ensinar",d:`Responda as dúvidas que o seu público pesquisa sobre ${area}.`},
+  {ic:"check",t:"Provar",d:temProva?`Mostre isso em cena: ${prova}. Bastidor, antes e depois, depoimento.`:"Ainda sem prova? Crie uma esta semana: documente o processo, um antes e depois ou o retorno de um cliente."},
+  {ic:"link",t:"Aproximar",d:"Bastidor, rotina e opinião. É aqui que a pessoa passa a confiar em você."}
+ ];
+ return {frase,bios,pilares,temProva};
+}
+function cap(s){s=String(s||"");return s.charAt(0).toUpperCase()+s.slice(1)}
+
+function fill(t,tema){
+ return cap(t.replace(/\{tema\}/g,tema).replace(/\{publico_curto\}/g,publicoCurto()).replace(/\{publico\}/g,publico()).replace(/\{resultado\}/g,resultado()).replace(/\{universo\}/g,pick(UNIVERSOS)));
+}
+function cta(){
+ return {vender:"Comente “EU QUERO” que eu te mando os detalhes no direct.",audiencia:"Salve para não esquecer e mande para quem precisa ver isso.",monetizar:"Siga para não perder o próximo episódio.",clientes:"Quer isso aplicado na sua empresa? Me chama com a palavra DIAGNÓSTICO."}[S.objetivo]||"Salve e mande para alguém que precisa ver isso.";
+}
+function gerarIdeia(){
+ const st=stack(), mine=[...new Set([...st.vit,...st.conf,...S.redes])];
+ let tr=S.trend?TRENDS.find(t=>t.id===S.trend):null;
+ if(!tr){const fit=TRENDS.filter(t=>t.onde.some(o=>mine.includes(o)));tr=pick(fit.length?fit:TRENDS)}
+ const hook=S.hook?HOOKS.find(h=>h.id===S.hook):pick(HOOKS);
+ const tema=pick(temas());
+ const rede=tr.onde.find(o=>mine.includes(o))||tr.onde[0];
+ const titulo=fill(tr.m,tema);
+ const gancho=fill(hook.t,tema);
+ const entrega=pick([
+  `Entregue 3 pontos rápidos sobre ${tema}, um por corte, com texto na tela.`,
+  `Mostre o passo a passo de ${tema} na prática, sem enrolar, e o resultado no final.`,
+  `Conte a história em 3 momentos: o problema, a virada e o que você faria hoje.`,
+  `Compare o jeito errado e o jeito certo de ${tema}, lado a lado.`
+ ]);
+ const idea={id:Date.now(),titulo,gancho,entrega,cta:cta(),trend:tr.n,trendEm:tr.em,audio:tr.a,fmt:tr.fmt,rede,hook:hook.n,tema};
+ S.idea=idea;save();return idea;
+}
+
+/* ======================== GOOGLE AGENDA ======================== */
+function nextDate(byday,hhmm){
+ const map={SU:0,MO:1,TU:2,WE:3,TH:4,FR:5,SA:6};const now=new Date();const d=new Date(now);
+ const diff=(map[byday]-now.getDay()+7)%7||7;d.setDate(now.getDate()+diff);const [h,m]=hhmm.split(":").map(Number);d.setHours(h,m,0,0);return d;
+}
+const pad=n=>String(n).padStart(2,"0");
+const fmtLocal=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+function eventos(){
+ const a=S.ag,p=plano(),ideias=S.salvas.map((x,i)=>`${i+1}. ${x.gancho}`).join("\n");
+ const ev=[];
+ const gravaMin=Math.min(180,Math.max(45,Math.round(p.h*60*0.55/15)*15));
+ ev.push({ic:"film",t:"Gravar conteúdos em lote",dur:gravaMin,days:[a.gravaDia],h:a.gravaHora,desc:`Bloco de gravação do Raio-X Criativo: ${p.curtos} vídeos curtos${p.carrossel?` e ${p.carrossel} carrossel(is)`:""}.\n\nIdeias salvas:\n${ideias||"(gere e salve ideias no Raio-X Criativo)"}`});
+ if(a.postaDias.length)ev.push({ic:"send",t:"Postar e responder os primeiros comentários",dur:30,days:a.postaDias,h:a.postaHora,desc:"Publique o conteúdo do dia e responda os comentários da primeira hora."});
+ if(a.resp)ev.push({ic:"chat",t:"Responder directs e WhatsApp (15 min)",dur:15,days:["MO","TU","TH","FR"],h:"12:30",desc:"Conversa é onde a venda acontece. 15 minutos, todo dia útil."});
+ if(a.radar)ev.push({ic:"search",t:"Caçar tendências da semana (10 min)",dur:15,days:["MO"],h:"08:30",desc:"Abra o Raio-X Criativo, olhe o radar de tendências, o Google Trends e os áudios em alta. Salve 3 ideias."});
+ return ev;
+}
+function gcalLink(e){
+ const s=nextDate(e.days[0],e.h),f=new Date(s.getTime()+e.dur*60000);
+ const q=new URLSearchParams({action:"TEMPLATE",text:e.t,details:e.desc,dates:`${fmtLocal(s)}/${fmtLocal(f)}`,ctz:"America/Sao_Paulo",recur:`RRULE:FREQ=WEEKLY;BYDAY=${e.days.join(",")}`});
+ return "https://calendar.google.com/calendar/render?"+q.toString();
+}
+function icsText(){
+ const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Aleia Simoes//Raio-X Criativo//PT","CALSCALE:GREGORIAN","METHOD:PUBLISH",
+  "BEGIN:VTIMEZONE","TZID:America/Sao_Paulo","BEGIN:STANDARD","DTSTART:19700101T000000","TZOFFSETFROM:-0300","TZOFFSETTO:-0300","TZNAME:-03","END:STANDARD","END:VTIMEZONE"];
+ const st=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+ eventos().forEach((e,i)=>{const s=nextDate(e.days[0],e.h),f=new Date(s.getTime()+e.dur*60000);
+  lines.push("BEGIN:VEVENT",`UID:rx-${Date.now()}-${i}@raiox-criativo`,`DTSTAMP:${st}`,`DTSTART;TZID=America/Sao_Paulo:${fmtLocal(s)}`,`DTEND;TZID=America/Sao_Paulo:${fmtLocal(f)}`,`RRULE:FREQ=WEEKLY;BYDAY=${e.days.join(",")}`,`SUMMARY:${icsEsc(e.t)}`,`DESCRIPTION:${icsEsc(e.desc)}`,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Lembrete do Raio-X Criativo","TRIGGER:-PT30M","END:VALARM","END:VEVENT")});
+ lines.push("END:VCALENDAR");return lines.join("\r\n");
+}
+function icsEsc(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
+let DL=null;try{if(window.claude&&window.claude.use)window.claude.use("downloads").then(d=>{DL=d}).catch(()=>{})}catch(e){}
+async function baixarICS(){if(DL){try{await DL.save({filename:"raio-x-criativo-agenda.ics",data:icsText()});toast("Agenda salva. Abra o arquivo para importar.")}catch(e){toast("Download cancelado")}return}
+ const b=new Blob([icsText()],{type:"text/calendar;charset=utf-8"});const u=URL.createObjectURL(b);const l=document.createElement("a");l.href=u;l.download="raio-x-criativo-agenda.ics";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast("Agenda baixada. Abra o arquivo para importar.")}
+
+/* ======================== ÍCONES ======================== */
+const IC={
+ compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ flame:'<path d="M12 3c1.2 3.2 5 4.6 5 9.2A5 5 0 0 1 7 12.5c0-1.9.9-3.3 1.9-4.2.2 1.7 1.1 2.7 2.2 2.9C11 8.4 11 5.4 12 3z"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ seed:'<path d="M12 21v-8M12 13c0-4.2 3-6.5 7.5-6.5 0 4.2-3 6.5-7.5 6.5zM12 15.5c0-3.4-2.6-5.5-6.5-5.5 0 3.4 2.6 5.5 6.5 5.5z"/>',
+ cap:'<path d="M2 9.5 12 4.5l10 5-10 5z"/><path d="M6 11.5v4.8c3.4 2.4 8.6 2.4 12 0v-4.8"/>',
+ bag:'<path d="M5 8h14l-1.2 12.5H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+ spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5h6V7M3 12.5h18"/>',
+ cam:'<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3z"/>',
+ coin:'<circle cx="12" cy="12" r="9"/><path d="M14.7 9.2c-.4-1-1.4-1.6-2.7-1.6-1.5 0-2.6.8-2.6 2s1.1 1.7 2.6 2 2.7.9 2.7 2.1-1.1 2-2.7 2c-1.4 0-2.4-.6-2.8-1.7M12 6v1.6M12 16.4V18"/>',
+ mega:'<path d="M3 10v4h3.5L13 18V6l-6.5 4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>',
+ play:'<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.5"/>',
+ film:'<rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="m10.5 9 4 3-4 3z"/>',
+ car:'<rect x="3" y="5" width="13" height="14" rx="2.5"/><path d="M19.5 7.5v9M22 9.5v5"/>',
+ story:'<circle cx="12" cy="12" r="8.5" stroke-dasharray="4 2.6"/><circle cx="12" cy="12" r="4"/>',
+ long:'<rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="m10.5 9.3 4.5 2.7-4.5 2.7z"/>',
+ live:'<circle cx="12" cy="12" r="2.6"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',
+ chat:'<path d="M4 5.5h16v10.5H9.5L4 20z"/><path d="M8 10h8M8 13h5"/>',
+ send:'<path d="M21 3 10 14M21 3l-6.5 18-4.5-7-7-4.5z"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+ down:'<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>',
+ star:'<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/>',
+ dice:'<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ crown:'<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',
+ layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+ print:'<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>',
+ ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+ heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+ bubble:'<path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/>',
+ share:'<path d="M21 3 10 14M21 3l-6.5 18-4.5-7-7-4.5z"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
+};
+const ic=(n,st="")=>`<svg class="i" viewBox="0 0 24 24" style="${st}" aria-hidden="true">${IC[n]||""}</svg>`;
+const NETC={instagram:"#E1306C",tiktok:"#25F4EE",youtube:"#FF3355",whatsapp:"#2BD46E",facebook:"#4C8DFF",linkedin:"#3A8DDE",pinterest:"#FF4D5E",google:"#F6C344",tiktokshop:"#FE2C55",marketplace:"#C9A27A",lista:"#E2B26E",live:"#B79CFF"};
+const SCREENG={instagram:"linear-gradient(160deg,#6A2450,#2A1430 55%,#120B12)",tiktok:"linear-gradient(160deg,#0F3A3D,#14121A 55%,#2A0E18)",youtube:"linear-gradient(160deg,#4A1416,#1A1012 60%,#0E0B0B)",pinterest:"linear-gradient(160deg,#4A161E,#1B1012 60%)",linkedin:"linear-gradient(160deg,#14304A,#0F151E 60%)",google:"linear-gradient(160deg,#3A3214,#13110B 60%)",tiktokshop:"linear-gradient(160deg,#4A1420,#121014 60%)"};
+const PLATN={instagram:"REELS",tiktok:"TIKTOK",youtube:"SHORTS",pinterest:"PINTEREST",linkedin:"LINKEDIN",google:"VÍDEO",tiktokshop:"TIKTOK SHOP"};
+
+function toast(m){const t=$("#toast");t.innerHTML=ic("check","width:16px;height:16px")+esc(m);t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200)}
+function netPill(id){const r=RED[id];if(!r)return"";return `<span class="net"><i style="background:${NETC[id]||"#ccc"};box-shadow:0 0 8px ${NETC[id]||"#ccc"}"></i>${esc(r.n.replace(" (Perfil de Empresa)",""))}</span>`}
+
+/* ======================== TELAS ======================== */
+function factHTML(){return `<div class="fact">${ic("spark","width:22px;height:22px;color:var(--violet)")}<div>${pick(FACTS)}</div></div>`}
+function nav(canNext=true,nextLabel="Continuar"){return `<div class="nav noprint">${S.step>0?`<button class="btn2" data-act="back">${ic("back","width:16px;height:16px")}Voltar</button>`:"<span></span>"}<button class="btn" data-act="next" ${canNext?"":"disabled"}>${nextLabel}${ic("arrow","width:18px;height:18px")}</button></div>`}
+function head(n,title,lead){return `<div class="stephead"><div class="bignum">${String(n).padStart(2,"0")}</div><div><div class="eyebrow">Etapa ${n} de 6</div><h2 style="margin-top:10px">${title}</h2></div></div><p class="lead">${lead}</p>`}
+
+function V0(){
+ return `<section class="hero">
+  <div>
+   <div class="eyebrow">Ferramenta gratuita · Edição 2025–2026</div>
+   <h1 style="margin-top:16px">Seu raio-x de conteúdo em <em class="s">cinco minutos.</em></h1>
+   <p class="lead">Onde postar, quanto criar no tempo que você tem e o que gravar esta semana, em cima do que está em alta agora. Para quem vende, ensina ou cria pela internet.</p>
+   <div class="row" style="margin-top:28px"><button class="btn" data-act="next">Fazer meu raio-x${ic("arrow","width:18px;height:18px")}</button>${S.perfil&&S.objetivo?`<button class="btn2" data-act="goto" data-v="7">${ic("layers","width:16px;height:16px")}Meu plano salvo</button>`:""}</div>
+   <div class="feats">
+    <div class="feat"><span class="ico2">${ic("compass")}</span><div><b>Onde estar</b>As redes certas para o seu negócio, e as que você pode ignorar.</div></div>
+    <div class="feat"><span class="ico2">${ic("clock")}</span><div><b>Quanto criar</b>Um plano que cabe nas horas reais da sua semana.</div></div>
+    <div class="feat"><span class="ico2">${ic("flame")}</span><div><b>O que postar</b>Ideias com gancho, roteiro e chamada, em cima das tendências.</div></div>
+    <div class="feat"><span class="ico2">${ic("cal")}</span><div><b>Quando fazer</b>Lembretes direto no seu Google Agenda.</div></div>
+   </div>
+  </div>
+  <div class="scan" aria-hidden="true">
+   <div class="disc"></div><div class="disc d2"></div><div class="disc d3"></div><div class="sweep"></div><div class="core">AS</div>
+   <div class="blip" style="left:-4%;top:12%"><i></i>Vitrine: <b>TikTok</b></div>
+   <div class="blip" style="right:-6%;top:34%;animation-delay:1s"><i style="background:var(--hot);box-shadow:0 0 10px var(--hot)"></i>Gancho em <b>2 s</b></div>
+   <div class="blip" style="left:2%;bottom:20%;animation-delay:2s"><i style="background:var(--gold2);box-shadow:0 0 10px var(--gold2)"></i><b>3</b> vídeos esta semana</div>
+   <div class="blip" style="right:2%;bottom:4%;animation-delay:3s"><i style="background:var(--violet);box-shadow:0 0 10px var(--violet)"></i>Em alta: <b>Retrospectiva</b></div>
+  </div>
+ </section>${factHTML()}`;
+}
+
+function V1(){
+ const nichos=Object.entries(NICHOS).map(([k,v])=>`<button class="chip ${S.nicho===k?"on":""}" data-act="nicho" data-v="${k}">${esc(v.n)}</button>`).join("")+`<button class="chip ${S.nicho==="outro"?"on":""}" data-act="nicho" data-v="outro">Outro assunto</button>`;
+ return head(1,`De onde você <em class="s">vem?</em>`,"Conte quem você é hoje. É daqui que sai o seu caminho.")+`
+ <div class="sec"><span class="lab">Você é…</span><div class="grid g3">${PERFIS.map(p=>`<button class="pick ${S.perfil===p.id?"on":""}" data-act="perfil" data-v="${p.id}"><span class="tick">${S.perfil===p.id?ic("check","width:14px;height:14px;stroke-width:2.4"):""}</span><span class="ico">${ic(p.ic)}</span><span><b>${p.t}</b><small>${p.d}</small></span></button>`).join("")}</div></div>
+ <div class="sec"><span class="lab">Qual é o seu assunto?</span><div class="chips">${nichos}</div>
+  ${S.nicho==="outro"?`<input type="text" style="margin-top:12px" placeholder="Ex.: fotografia de gestante, consultoria ambiental…" value="${esc(S.nichoTxt)}" data-in="nichoTxt">`:""}</div>
+ <div class="sec"><span class="lab">Tamanho do seu perfil principal</span><div class="chips">${ESTAGIOS.map((e,i)=>`<button class="chip ${S.estagio===i?"on":""}" data-act="estagio" data-v="${i}">${e}</button>`).join("")}</div></div>
+ <div class="sec"><span class="lab">Onde você já está <small>· pode marcar várias</small></span><div class="chips">${REDES.filter(r=>!["live","lista","marketplace","tiktokshop"].includes(r.id)).map(r=>`<button class="chip ${S.redes.includes(r.id)?"on":""}" data-act="rede" data-v="${r.id}">${esc(r.n.replace(" (Perfil de Empresa)",""))}</button>`).join("")}</div></div>
+ ${nav(!!(S.perfil&&S.nicho&&S.estagio!==null))}`;
+}
+
+function V2(){
+ return head(2,`Qual é a sua <em class="s">autoridade?</em>`,"Autoridade não é ter milhões de seguidores. É deixar claro quem você ajuda, com o quê, e mostrar prova.")+`
+ <div class="grid g2 sec" style="align-items:start;gap:22px">
+  <div class="grid" style="gap:18px">
+   <div><span class="lab">Quem você quer ajudar?</span><input type="text" data-in="publico" placeholder="${esc(nicho()?cap(nicho().pub):"Ex.: mães que trabalham fora")}" value="${esc(S.publico)}"></div>
+   <div><span class="lab">O que você faz muito bem?</span><input type="text" data-in="sabe" placeholder="Ex.: maquiagem rápida para o dia a dia" value="${esc(S.sabe)}"></div>
+   <div><span class="lab">Uma prova ou resultado <small>· seu ou de cliente</small></span><input type="text" data-in="prova" placeholder="Ex.: atendi mais de 200 clientes" value="${esc(S.prova)}"><p class="hint" style="margin:8px 0 0">Ainda não tem? Pode deixar em branco. Bastidor e processo também viram prova.</p></div>
+  </div>
+  <div class="cert" id="authOut">${authOut(autoridade())}</div>
+ </div>
+ ${nav(true)}`;
+}
+function authOut(a){
+ return `<div class="eyebrow">${ic("crown","width:15px;height:15px")}Sua frase de autoridade</div>
+ <p class="quote">${esc(a.frase)}</p>
+ ${a.pilares.map(p=>`<div class="pil"><span class="ico2">${ic(p.ic)}</span><div><b>${p.t}.</b> ${esc(p.d)}</div></div>`).join("")}
+ <div class="eyebrow" style="margin:18px 0 10px">Bios prontas</div>
+ <div class="grid" style="gap:8px">${a.bios.map((b,i)=>`<div class="bio">${esc(b)}<button class="btn2 cp" data-act="copybio" data-v="${i}">${ic("copy","width:14px;height:14px")}Copiar</button></div>`).join("")}</div>`;
+}
+
+function V3(){
+ const st=stack(), loc=["loja","servico"].includes(S.perfil);
+ const lane=(n,t,d,ids)=>`<div class="lane"><div class="n">${n}</div><h3>${t}</h3><p class="mini" style="margin:0 0 12px">${d}</p><div class="chips" style="gap:6px">${ids.map(netPill).join("")}</div></div>`;
+ return head(3,`Para onde você <em class="s">vai?</em>`,"Escolha o objetivo dos próximos 90 dias. Ele decide em que redes você aposta, e em quais não.")+`
+ <div class="sec grid g2">${OBJETIVOS.map(o=>`<button class="pick ${S.objetivo===o.id?"on":""}" data-act="objetivo" data-v="${o.id}"><span class="tick">${S.objetivo===o.id?ic("check","width:14px;height:14px;stroke-width:2.4"):""}</span><span class="ico">${ic(o.ic)}</span><span><b>${o.t}</b><small>${o.d}</small></span></button>`).join("")}</div>
+ ${loc?`<div class="sec"><span class="lab">Seu cliente compra perto de você?</span><div class="chips"><button class="chip ${S.local===true?"on":""}" data-act="local" data-v="1">Sim, é da minha região</button><button class="chip ${S.local===false?"on":""}" data-act="local" data-v="0">Não, vendo para todo o Brasil</button></div></div>`:""}
+ ${S.objetivo&&(!loc||S.local!==null)?`<div class="sec"><div class="eyebrow">Seu time de redes</div>
+  <div class="grid g4" style="margin-top:14px">
+   ${lane("i","Vitrine","Onde quem não te conhece te encontra.",st.vit)}
+   ${lane("ii","Confiança","Onde a pessoa confere se pode confiar.",st.conf)}
+   ${lane("iii","Balcão","Onde a conversa vira pedido.",st.bal)}
+   ${lane("iv","Ativo próprio","O público que é só seu.",st.ativo)}
+  </div>
+  <div class="why">${esc(st.porque)}${st.depois.length?`<div class="row" style="margin-top:12px"><span class="mini" style="color:var(--ink);font-weight:600">Pode ignorar por enquanto:</span>${st.depois.map(netPill).join("")}</div>`:""}</div>
+ </div>`:""}
+ ${nav(!!S.objetivo&&(!loc||S.local!==null))}`;
+}
+
+function V4(){
+ const p=plano(),h=hojePlano(),w=semana(),total=p.parts.reduce((s,x)=>s+x.m,0)||1;
+ const fh=m=>m>=60?(m/60).toFixed(1).replace(".0","").replace(".",",")+" h":m+" min";
+ return head(4,`Quanto tempo você <em class="s">tem?</em>`,"Seja honesto. Um plano pequeno que você cumpre vence um plano perfeito que você abandona.")+`
+ <div class="grid g2 sec" style="align-items:start">
+  <div class="glass">
+   <span class="lab">Por semana, eu tenho</span>
+   <div class="dial"><span class="v" id="hv">${S.horas}</span><span style="color:var(--muted);font-weight:600">horas</span></div>
+   <input type="range" min="1" max="20" step="1" value="${S.horas}" data-in="horas" style="--p:${(S.horas-1)/19*100}%">
+   <div class="tiles">${[["film",p.curtos,"vídeos curtos"],["car",p.carrossel,"carrosséis"],["story",p.stories>=7?"Diário":p.stories+"×","stories"],["long",p.txtLongo,"vídeo longo"],["live",p.txtLive,"live"],["chat","15 min","respostas/dia"]].map(([i,n,t])=>`<div class="tile"><span class="ico2">${ic(i,"width:18px;height:18px")}</span><div class="k">${n}</div><div class="t">${t}</div></div>`).join("")}</div>
+   <p class="mini" style="margin:14px 0 0">Grave uma vez e publique em três: cada vídeo serve para Reels, TikTok e Shorts.</p>
+  </div>
+  <div class="glass">
+   <span class="lab">Como dividir as ${S.horas} horas</span>
+   <div class="bar">${p.parts.map(x=>`<span title="${x.n}" style="flex:${x.m/total};background:${x.c}"></span>`).join("")}</div>
+   <div class="legend">${p.parts.map(x=>`<span><i style="background:${x.c}"></i>${x.n}<b>${fh(x.m)}</b></span>`).join("")}</div>
+   <div style="border-top:1px solid var(--hair);margin:18px 0 14px"></div>
+   <span class="lab" style="display:flex;gap:8px;align-items:center">${ic("bolt","width:16px;height:16px;color:var(--gold2)")}Modo hoje: tenho <span id="hojev">${String(S.hoje).replace(".",",")}</span> h livres</span>
+   <input type="range" min="0.5" max="6" step="0.5" value="${S.hoje}" data-in="hoje" style="--p:${(S.hoje-0.5)/5.5*100}%">
+   <div id="hojeOut">${hojeOut(h)}</div>
+  </div>
+ </div>
+ <div class="sec glass">
+  <div class="row" style="justify-content:space-between"><span class="lab" style="margin:0">Sua semana</span><span class="hint">O dia de gravar você escolhe na Agenda</span></div>
+  <div class="week">${DIAS.map(([k,n])=>`<div class="day"><b>${n}</b>${w[k].length?w[k].map(([c,t])=>`<div class="blk" style="--c:${({grava:"var(--cyan)",posta:"var(--hot)",resp:"var(--lime)",story:"var(--gold2)",live:"var(--violet)",longo:"var(--orange)"})[c]}">${t}</div>`).join(""):`<div class="blk free">Livre</div>`}</div>`).join("")}</div>
+ </div>
+ ${factHTML()}${nav(true)}`;
+}
+function hojeOut(h){
+ return `<p style="margin:4px 0 4px;font-size:15px;line-height:1.5">Hoje dá para produzir <b style="color:var(--gold2)">${h.curtos} vídeo${h.curtos>1?"s":""} curto${h.curtos>1?"s":""}</b> ou <b style="color:var(--gold2)">${h.carrosseis} carrossel${h.carrosseis>1?"éis":""}</b>.</p>
+ <div class="flow">${h.etapas.map(([n,m],i)=>`<div><span><span style="color:var(--dim);margin-right:8px">${String(i+1).padStart(2,"0")}</span>${n}</span><b>${m} min</b></div>`).join("")}</div>`;
+}
+
+function V5(){
+ const st=stack(),mine=[...new Set([...st.vit,...st.conf,...S.redes])];
+ const idea=S.idea||gerarIdeia();
+ const kw=encodeURIComponent(S.nicho==="outro"?(S.nichoTxt||"conteúdo"):(nicho()?nicho().kw:"conteúdo"));
+ const ts=[...TRENDS].sort((a,b)=>(b.onde.some(o=>mine.includes(o))?1:0)-(a.onde.some(o=>mine.includes(o))?1:0));
+ return head(5,`Ideias que surfam <em class="s">a onda.</em>`,"Escolha uma tendência e um gancho, ou deixe no aleatório. Gere quantas quiser e salve as melhores: elas vão para a sua agenda.")+`
+ <div class="sec">
+  <div class="row" style="justify-content:space-between"><span class="lab" style="margin:0">Radar de tendências <small>· curadoria de ${RADAR_DATA}</small></span><button class="chip ${!S.trend?"on":""}" data-act="trend" data-v="">${ic("dice","width:14px;height:14px;vertical-align:-2px")} Surpreenda-me</button></div>
+  <div class="hs" style="margin-top:12px">${ts.map((t,i)=>`<button class="tr ${S.trend===t.id?"on":""}" data-act="trend" data-v="${t.id}"><div class="row" style="justify-content:space-between"><span class="no">${String(TRENDS.indexOf(t)+1).padStart(2,"0")}</span>${i<3?`<span class="hot">EM ALTA</span>`:""}</div><span class="t">${esc(t.n)}</span><span class="w">${esc(t.w)}</span><span class="dots">${t.onde.map(o=>`<i title="${esc(RED[o].n)}" style="background:${NETC[o]}"></i>`).join("")}</span></button>`).join("")}</div>
+ </div>
+ <div class="sec" style="margin-top:14px"><span class="lab">Modelo de gancho</span><div class="chips"><button class="chip ${!S.hook?"on":""}" data-act="hook" data-v="">Qualquer um</button>${HOOKS.map(h=>`<button class="chip ${S.hook===h.id?"on":""}" data-act="hook" data-v="${h.id}">${h.n}</button>`).join("")}</div></div>
+ <div class="sec" id="ideaBox">${ideaHTML(idea)}</div>
+ <div class="sec glass"><span class="lab">Tendências ao vivo, agora</span><p class="mini" style="margin:0 0 14px">O radar é a curadoria do mês. Para ver o que subiu nas últimas horas no seu assunto:</p>
+  <div class="live">
+   <a href="https://trends.google.com/trends/explore?geo=BR&date=now%207-d&q=${kw}" target="_blank" rel="noopener"><span class="ico2">${ic("search")}</span>Google Trends do seu assunto<span>${ic("ext","width:14px;height:14px")}</span></a>
+   <a href="https://trends.google.com/trending?geo=BR&hl=pt-BR" target="_blank" rel="noopener"><span class="ico2">${ic("flame")}</span>Em alta no Brasil hoje<span>${ic("ext","width:14px;height:14px")}</span></a>
+   <a href="https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/pt?region=BR" target="_blank" rel="noopener"><span class="ico2">${ic("film")}</span>TikTok: hashtags e músicas<span>${ic("ext","width:14px;height:14px")}</span></a>
+   <a href="https://www.youtube.com/results?search_query=${kw}&sp=CAI%253D" target="_blank" rel="noopener"><span class="ico2">${ic("long")}</span>YouTube: o mais recente<span>${ic("ext","width:14px;height:14px")}</span></a>
+   <a href="https://trends.pinterest.com/?country=BR" target="_blank" rel="noopener"><span class="ico2">${ic("layers")}</span>Pinterest Trends<span>${ic("ext","width:14px;height:14px")}</span></a>
+  </div>
+  <p class="mini" style="margin:14px 0 0">No Instagram, abra um Reels do seu nicho e procure o áudio com a setinha de “em alta”. Use enquanto ele tem menos de 50 mil vídeos.</p>
+ </div>
+ ${S.salvas.length?`<div class="sec glass"><span class="lab">Ideias salvas · ${S.salvas.length}</span>${S.salvas.map((x,i)=>`<div class="saved"><span class="k">${i+1}</span><div style="flex:1"><b>${esc(x.titulo)}</b><div class="mini">${esc(x.gancho)} · ${esc(RED[x.rede]?RED[x.rede].n:x.rede)}</div></div><button class="x" data-act="del" data-v="${i}" title="Remover">×</button></div>`).join("")}</div>`:""}
+ ${nav(true)}`;
+}
+function ideaHTML(i){
+ const words=i.titulo.split(" "),k=Math.min(words.length-1,Math.max(1,Math.floor(words.length/2)));
+ const ost=esc(words.slice(0,k).join(" "))+" <mark>"+esc(words.slice(k).join(" "))+"</mark>";
+ return `<div class="studio">
+  <div class="phone"><div class="screen" style="--g:${SCREENG[i.rede]||SCREENG.instagram}">
+   <span class="plat">${PLATN[i.rede]||"VÍDEO"}</span>
+   <div class="ost">${ost}</div>
+   <div class="side">${ic("heart")}${ic("bubble")}${ic("share")}</div>
+   <div class="cap"><b>@seuperfil</b> ${esc(i.gancho)}</div>
+   <div class="prog"><i></i></div>
+  </div></div>
+  <div class="script">
+   <div class="tag0"><span class="hot">${esc(i.trend.toUpperCase())}</span>${netPill(i.rede)}</div>
+   <div style="font-family:var(--serif);font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:12px 0 14px">${esc(i.titulo)}</div>
+   <div class="beat"><span class="tm">0–2 s</span><p><b>Gancho falado</b>${esc(i.gancho)}</p></div>
+   <div class="beat"><span class="tm">2–25 s</span><p><b>Entrega</b>${esc(i.entrega)}</p></div>
+   <div class="beat"><span class="tm">FIM</span><p><b>Chamada</b>${esc(i.cta)}</p></div>
+   <div class="meta"><span>Formato: ${esc(i.fmt)}</span><span>Gancho: ${esc(i.hook)}</span><span>${esc(i.audio)}</span></div>
+   <div class="row noprint" style="margin-top:18px"><button class="btn" data-act="gen">${ic("dice","width:18px;height:18px")}Nova ideia</button><button class="btn2" data-act="saveidea">${ic("star","width:16px;height:16px")}Salvar</button><button class="btn2" data-act="copyidea">${ic("copy","width:16px;height:16px")}Copiar roteiro</button></div>
+  </div>
+ </div>`;
+}
+
+function V6(){
+ const a=S.ag,ev=eventos();
+ const dsel=k=>`<select data-in="${k}">${DIAS.map(([d,n])=>`<option value="${d}" ${a[k]===d?"selected":""}>${n}</option>`).join("")}</select>`;
+ return head(6,`Coloque na <em class="s">agenda.</em>`,"O que está na agenda acontece. Escolha os horários e mande os lembretes para o seu Google Agenda.")+`
+ <div class="grid g2 sec" style="align-items:start">
+  <div class="glass grid" style="gap:18px">
+   <div class="grid g2" style="gap:10px"><div><span class="lab">Dia de gravar</span>${dsel("gravaDia")}</div><div><span class="lab">Horário</span><input type="time" value="${a.gravaHora}" data-in="gravaHora"></div></div>
+   <div><span class="lab">Dias de postar</span><div class="chips">${DIAS.map(([k,n])=>`<button class="chip ${a.postaDias.includes(k)?"on":""}" data-act="pdia" data-v="${k}">${n}</button>`).join("")}</div></div>
+   <div><span class="lab">Horário de postar</span><input type="time" value="${a.postaHora}" data-in="postaHora"></div>
+   <div class="chips"><button class="chip ${a.resp?"on":""}" data-act="toggle" data-v="resp">Lembrete diário de respostas</button><button class="chip ${a.radar?"on":""}" data-act="toggle" data-v="radar">Caça de tendências às segundas</button></div>
+  </div>
+  <div class="glass">
+   <span class="lab">Seus lembretes</span>
+   ${ev.map(e=>`<div class="ev"><div class="l"><div class="ic">${ic(e.ic)}</div><div><b>${esc(e.t)}</b><br><small>${e.days.map(d=>DIAS.find(x=>x[0]===d)[1]).join(", ")} · ${e.h} · ${e.dur} min</small></div></div><a class="btn2" style="font-size:13px;padding:9px 13px" href="${gcalLink(e)}" target="_blank" rel="noopener">${ic("cal","width:15px;height:15px")}Google Agenda</a></div>`).join("")}
+   <button class="btn" style="width:100%;justify-content:center;margin-top:16px" data-act="ics">${ic("down","width:18px;height:18px")}Baixar todos de uma vez</button>
+   <p class="mini" style="margin:10px 0 0">“Google Agenda” abre o evento já repetindo toda semana: é só salvar. O arquivo baixado funciona no Google, iPhone e Outlook, com aviso 30 minutos antes.</p>
+  </div>
+ </div>
+ ${nav(true,"Ver meu plano")}`;
+}
+
+function V7(){
+ const st=stack(),p=plano(),a=autoridade(),obj=OBJETIVOS.find(o=>o.id===S.objetivo),perf=PERFIS.find(x=>x.id===S.perfil);
+ return `<div class="eyebrow">Seu Raio-X Criativo</div><h2 style="margin-top:10px">Seu plano está <em class="s">pronto.</em></h2><p class="lead">Salve em PDF ou copie. Volte toda segunda para gerar ideias novas em cima das tendências da semana.</p>
+ <div class="grid g2 sec sum">
+  <div class="cert" style="grid-column:1/-1"><div class="eyebrow">${ic("crown","width:15px;height:15px")}Autoridade</div><p class="quote" style="margin-bottom:0">${esc(a.frase)}</p></div>
+  <div class="glass"><h3><span class="ico2">${ic("user")}</span>De onde você vem</h3><p>${perf?esc(perf.t):"—"} · ${esc(nichoNome())}</p><p>${S.estagio!==null?esc(ESTAGIOS[S.estagio]):""}</p></div>
+  <div class="glass"><h3><span class="ico2">${ic("target")}</span>Para onde vai</h3><p>${obj?esc(obj.t):"—"}, nos próximos 90 dias</p></div>
+  <div class="glass" style="grid-column:1/-1"><h3><span class="ico2">${ic("layers")}</span>Seu time de redes</h3>
+   <div class="grid g4" style="margin-top:8px">${[["Vitrine",st.vit],["Confiança",st.conf],["Balcão",st.bal],["Ativo próprio",st.ativo]].map(([t,ids])=>`<div><p style="margin:0 0 8px;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase">${t}</p><div class="chips" style="gap:6px">${ids.map(netPill).join("")}</div></div>`).join("")}</div></div>
+  <div class="glass"><h3><span class="ico2">${ic("clock")}</span>Ritmo com ${S.horas} h por semana</h3><p>${p.curtos} vídeos curtos · ${p.carrossel} carrossel(is) · stories ${p.stories>=7?"diários":p.stories+"× por semana"}</p><p>Vídeo longo: ${p.txtLongo} · Live: ${p.txtLive}</p></div>
+  <div class="glass"><h3><span class="ico2">${ic("cal")}</span>Agenda</h3><p>Gravar: ${DIAS.find(x=>x[0]===S.ag.gravaDia)[1]} às ${S.ag.gravaHora}</p><p>Postar: ${S.ag.postaDias.map(d=>DIAS.find(x=>x[0]===d)[1]).join(", ")||"—"} às ${S.ag.postaHora}</p></div>
+  <div class="glass" style="grid-column:1/-1"><h3><span class="ico2">${ic("star")}</span>Ideias salvas</h3>${S.salvas.length?S.salvas.map((x,i)=>`<p><b style="color:var(--gold2);font-family:var(--serif);font-style:italic;font-size:18px">${i+1}</b> &nbsp;<b style="color:var(--ink)">${esc(x.titulo)}</b> · ${esc(x.gancho)}</p>`).join(""):`<p>Nenhuma ainda. <a href="#" data-act="goto" data-v="5">Gerar ideias</a></p>`}</div>
+ </div>
+ <div class="row sec noprint"><button class="btn" data-act="print">${ic("print","width:18px;height:18px")}Salvar em PDF</button><button class="btn2" data-act="copyplan">${ic("copy","width:16px;height:16px")}Copiar plano</button><button class="btn2" data-act="goto" data-v="5">${ic("flame","width:16px;height:16px")}Mais ideias</button><button class="btn2" data-act="goto" data-v="6">${ic("cal","width:16px;height:16px")}Agenda</button></div>
+ ${factHTML()}`;
+}
+
+const VIEWS=[V0,V1,V2,V3,V4,V5,V6,V7];
+function render(anim=true){
+ $("#steps").innerHTML=STEPS.map((s,i)=>`<button class="st ${i<S.step?"done":i===S.step?"now":""}" data-act="goto" data-v="${i}" ${i>S.step&&!canGo(i)?"disabled":""}><i></i>${s}</button>`).join("");
+ $("#app").innerHTML=`<div class="${anim?"view":""}">${VIEWS[S.step]()}</div>`;
+}
+function canGo(i){if(i<=1)return true;if(i===2||i===3)return !!(S.perfil&&S.nicho&&S.estagio!==null);return !!S.objetivo&&!!(S.perfil&&S.nicho)}
+
+/* ======================== EVENTOS ======================== */
+function soft(){const y=scrollY;render(false);scrollTo(0,y)}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-act]");if(!b||b.disabled)return;const act=b.dataset.act,v=b.dataset.v;
+ if(b.tagName==="A")e.preventDefault();
+ const go=n=>{S.step=Math.max(0,Math.min(7,n));save();render();scrollTo({top:0,behavior:"smooth"})};
+ switch(act){
+  case"next":go(S.step+1);return;
+  case"back":go(S.step-1);return;
+  case"goto":if(+v<=S.step||canGo(+v))go(+v);return;
+  case"reset":if(confirm("Apagar suas respostas e começar de novo?")){S=JSON.parse(JSON.stringify(DEF));save();render()}return;
+  case"perfil":S.perfil=v;if(!["loja","servico"].includes(v))S.local=null;break;
+  case"nicho":S.nicho=v;S.idea=null;break;
+  case"estagio":S.estagio=+v;break;
+  case"rede":S.redes=S.redes.includes(v)?S.redes.filter(x=>x!==v):[...S.redes,v];break;
+  case"objetivo":S.objetivo=v;S.idea=null;break;
+  case"local":S.local=v==="1";break;
+  case"trend":S.trend=v||null;gerarIdeia();break;
+  case"hook":S.hook=v||null;gerarIdeia();break;
+  case"gen":gerarIdeia();$("#ideaBox").innerHTML=ideaHTML(S.idea);return;
+  case"saveidea":if(S.idea&&!S.salvas.some(x=>x.id===S.idea.id)){S.salvas.push(S.idea);save();toast("Ideia salva");}else{toast("Essa já está salva");return}break;
+  case"del":S.salvas.splice(+v,1);break;
+  case"copyidea":{const i=S.idea;copy(`TEXTO NA TELA: ${i.titulo}\n\n0–2 s · Gancho: ${i.gancho}\n2–25 s · Entrega: ${i.entrega}\nFim · Chamada: ${i.cta}\n\nFormato: ${i.fmt} · Rede: ${RED[i.rede].n}\nTendência: ${i.trend} · ${i.audio}\n\nRaio-X Criativo · Aléia Simões`);return}
+  case"copybio":copy(autoridade().bios[+v]);return;
+  case"pdia":S.ag.postaDias=S.ag.postaDias.includes(v)?S.ag.postaDias.filter(x=>x!==v):[...S.ag.postaDias,v];break;
+  case"toggle":S.ag[v]=!S.ag[v];break;
+  case"ics":baixarICS();return;
+  case"print":window.print();return;
+  case"copyplan":copy(planoTexto());return;
+ }
+ save();soft();
+});
+document.addEventListener("input",e=>{
+ const t=e.target,k=t.dataset.in;if(!k)return;const val=t.value;
+ if(t.type==="range"){const mn=+t.min,mx=+t.max;t.style.setProperty("--p",((+val-mn)/(mx-mn)*100)+"%")}
+ if(["gravaDia","gravaHora","postaHora"].includes(k)){S.ag[k]=val;save();return}
+ if(k==="horas"){S.horas=+val;save();$("#hv").textContent=S.horas;return}
+ if(k==="hoje"){S.hoje=+val;save();$("#hojev").textContent=String(S.hoje).replace(".",",");$("#hojeOut").innerHTML=hojeOut(hojePlano());return}
+ S[k]=val;save();
+ if(k==="nichoTxt"){S.idea=null;const n=document.querySelector(".nav .btn");if(n)n.disabled=!(S.perfil&&S.nicho&&S.estagio!==null);return}
+ if(["publico","sabe","prova"].includes(k)){const o=$("#authOut");if(o)o.innerHTML=authOut(autoridade());S.idea=null}
+});
+document.addEventListener("change",e=>{const k=e.target.dataset.in;if(k==="horas"||["gravaDia","gravaHora","postaHora"].includes(k)){if(k!=="horas")S.ag[k]=e.target.value;save();soft()}});
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copiado")).catch(()=>{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Copiado")}catch(err){toast("Não deu para copiar")}ta.remove()})}
+function planoTexto(){
+ const st=stack(),p=plano(),a=autoridade(),n=id=>RED[id]?RED[id].n:id;
+ return `MEU RAIO-X CRIATIVO\n\nAutoridade: ${a.frase}\n\nVitrine: ${st.vit.map(n).join(", ")}\nConfiança: ${st.conf.map(n).join(", ")}\nBalcão: ${st.bal.map(n).join(", ")}\nAtivo próprio: ${st.ativo.map(n).join(", ")}\n\nRitmo (${S.horas} h/semana): ${p.curtos} vídeos curtos, ${p.carrossel} carrossel(is), stories ${p.stories>=7?"diários":p.stories+"x"}, vídeo longo: ${p.txtLongo}, live: ${p.txtLive}\n\nIdeias salvas:\n${S.salvas.map((x,i)=>`${i+1}. ${x.titulo} (${x.gancho})`).join("\n")||"—"}\n\nRaio-X Criativo · Aléia Simões`;
+}
+render();
+</script>
+</body>
+</html>
